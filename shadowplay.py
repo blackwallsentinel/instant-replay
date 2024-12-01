@@ -3,48 +3,76 @@ import time
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 import psutil
+import shutil
 
 def list_user_processes():
     user_processes = []
     for proc in psutil.process_iter(attrs=["pid", "name", "username"]):
         try:
             process_info = proc.info
-            # Filtrer les processus par utilisateur
+            
             if process_info["username"] and "SYSTEM" not in process_info["username"]:
                 user_processes.append(process_info["name"])
         except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
             pass
     
     return user_processes
-listofexe = list_user_processes()
-print(listofexe)
+
 OBS_DEST_PATH = os.path.join("D:", "buff")
-GAMES = [("Cyberpunk2077", "Cyberpunk 2077" ),
+os.makedirs(OBS_DEST_PATH, exist_ok=True)
+
+GAMES = [("Cyberpunk2077", "Cyberpunk 2077"),
          ("Yakuza0", "Yakuza 0"),
          ("EoCApp", "Divinity Original Sin 1 & 2"),
          ("MCC-Win64-Shipping","Halo The Master Chief Collection"),
+         ("DCS","DCS World"),
+         ('DAOrigins', "Dragon Age: Origins"),
+         ('wow', "World of Warcraft"),
+         ('likeadragon8',"Like a Dragon: Infinite Wealth"),
+         ('RDR2', "Red Dead Redemption 2"),
+         ('likeadragongaiden', "Like a Dragon Gaiden: The Man Who Erased His Name"),
+         ('bg3', 'Baldur\'s Gate 3'),
+         ('YakuzaLikeADragon', "Yakuza: Like a Dragon"),
+         ('Fallout4', "Fallout 4"),
+         ('MassEffect3', "Mass Effect 3"),
+         ('MassEffect2', "Mass Effect 2"),
+         
+
+
          ]
+GAMES.sort()
+VIDEO_FORMATS = [
+    ".mp4", ".mkv", ".flv", ".avi", ".mov", ".wmv", ".m4v", ".webm",
+    ".mpeg", ".mpg", ".3gp", ".3g2", ".m2ts", ".mts", ".vob", ".ogv",
+    ".ts", ".m2v", ".m2p", ".m2t", ".m2b", ".m2f", ".m2m", ".m2o",
+    ]
 
 class MyHandler(FileSystemEventHandler):
     def on_created(self, event):
         if event.is_directory:
             return
+        #if not event.src_path.endswith(VIDEO_FORMATS):
+        #    return
         
         print(f"File created: {event.src_path}")
         listofexe = list_user_processes()
-        print()
+        print(listofexe)
         for game in GAMES:
             print(game)
-            print(listofexe)  
             if any(game[0] in exe for exe in listofexe):
-                print(f"{game} is running")
-                filename = os.path.basename(event.src_path)
-                dest_dir = os.path.join(OBS_DEST_PATH, game[1])
-                os.makedirs(dest_dir, exist_ok=True)
-                dest_path = os.path.join(dest_dir, filename)
-                print(f"Moving file: {event.src_path} to {dest_path}")
-                os.rename(event.src_path, dest_path)
-
+                try:
+                    print(f"{game} is running")
+                    filename = os.path.basename(event.src_path)
+                    dest_dir = os.path.join(OBS_DEST_PATH, game[1])
+                    os.makedirs(dest_dir, exist_ok=True)
+                    dest_path = os.path.join(dest_dir, filename)
+                    print(f"Moving file: {event.src_path} to {dest_path}")
+                    shutil.move(event.src_path, dest_path)
+                    print(f"File moved ! : {event.src_path} to {dest_path}")
+                except FileNotFoundError:
+                    print(f"File not found: {event.src_path}")
+                except PermissionError:
+                    print(f"Permission denied: {event.src_path}")
 
 event_handler = MyHandler()
 observer = Observer()
