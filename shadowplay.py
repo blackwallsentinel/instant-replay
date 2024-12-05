@@ -21,7 +21,8 @@ def list_user_processes():
 OBS_DEST_PATH = os.path.join("D:", "buff")
 os.makedirs(OBS_DEST_PATH, exist_ok=True)
 
-GAMES = [("Cyberpunk2077", "Cyberpunk 2077"),
+GAMES = [
+         ("Cyberpunk2077", "Cyberpunk 2077"),
          ("Yakuza0", "Yakuza 0"),
          ("EoCApp", "Divinity Original Sin 1 & 2"),
          ("MCC-Win64-Shipping","Halo The Master Chief Collection"),
@@ -36,9 +37,7 @@ GAMES = [("Cyberpunk2077", "Cyberpunk 2077"),
          ('Fallout4', "Fallout 4"),
          ('MassEffect3', "Mass Effect 3"),
          ('MassEffect2', "Mass Effect 2"),
-         
-
-
+         ('DDDA', "Dragon's Dogma Dark Arisen" ),
          ]
 GAMES.sort()
 VIDEO_FORMATS = [
@@ -49,12 +48,15 @@ VIDEO_FORMATS = [
 
 class MyHandler(FileSystemEventHandler):
     def on_created(self, event):
+        
         if event.is_directory:
             return
         #if not event.src_path.endswith(VIDEO_FORMATS):
         #    return
         
         print(f"File created: {event.src_path}")
+        print('Wait for the file to be fully written on disk...')
+        # time.sleep(5) # wait for the file to be fully written on disk
         listofexe = list_user_processes()
         print(listofexe)
         for game in GAMES:
@@ -63,6 +65,11 @@ class MyHandler(FileSystemEventHandler):
                 try:
                     print(f"{game} is running")
                     filename = os.path.basename(event.src_path)
+                    _, file_extension = os.path.splitext(filename)
+                    rename = input("Do you want to rename the file ? (leave blank if not )\n new filename: ")
+                    print(rename)
+                    if rename :
+                        filename = rename  + file_extension
                     dest_dir = os.path.join(OBS_DEST_PATH, game[1])
                     os.makedirs(dest_dir, exist_ok=True)
                     dest_path = os.path.join(dest_dir, filename)
