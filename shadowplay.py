@@ -38,6 +38,12 @@ GAMES = [
          ('MassEffect3', "Mass Effect 3"),
          ('MassEffect2', "Mass Effect 2"),
          ('DDDA', "Dragon's Dogma Dark Arisen" ),
+         ("ShadowOfMordor", "Shadow of Mordor"),
+         ("Skyrim", "Skyrim"),
+         ("SkyrimSE", "Skyrim Special Edition"),
+         ("witcher3", "The Witcher 3: Wild Hunt"),
+         ("witcher2", "The Witcher 2: Assasin of Kings"),
+
          ]
 GAMES.sort()
 VIDEO_FORMATS = [
