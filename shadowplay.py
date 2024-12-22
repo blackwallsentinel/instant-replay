@@ -19,6 +19,7 @@ def list_user_processes():
     return user_processes
 
 OBS_DEST_PATH = os.path.join("D:", "buff")
+
 os.makedirs(OBS_DEST_PATH, exist_ok=True)
 
 GAMES = [
@@ -27,13 +28,13 @@ GAMES = [
          ("EoCApp", "Divinity Original Sin 1 & 2"),
          ("MCC-Win64-Shipping","Halo The Master Chief Collection"),
          ("DCS","DCS World"),
-         ('DAOrigins', "Dragon Age: Origins"),
+         ('DAOrigins', "Dragon Age Origins"),
          ('wow', "World of Warcraft"),
-         ('likeadragon8',"Like a Dragon: Infinite Wealth"),
+         ('likeadragon8',"Like a Dragon Infinite Wealth"),
          ('RDR2', "Red Dead Redemption 2"),
-         ('likeadragongaiden', "Like a Dragon Gaiden: The Man Who Erased His Name"),
+         ('likeadragongaiden', "Like a Dragon Gaiden The Man Who Erased His Name"),
          ('bg3', 'Baldur\'s Gate 3'),
-         ('YakuzaLikeADragon', "Yakuza: Like a Dragon"),
+         ('YakuzaLikeADragon', "Yakuza Like a Dragon"),
          ('Fallout4', "Fallout 4"),
          ('MassEffect3', "Mass Effect 3"),
          ('MassEffect2', "Mass Effect 2"),
@@ -41,10 +42,12 @@ GAMES = [
          ("ShadowOfMordor", "Shadow of Mordor"),
          ("Skyrim", "Skyrim"),
          ("SkyrimSE", "Skyrim Special Edition"),
-         ("witcher3", "The Witcher 3: Wild Hunt"),
-         ("witcher2", "The Witcher 2: Assasin of Kings"),
+         ("witcher3", "The Witcher 3 Wild Hunt"),
+         ("witcher2", "The Witcher 2 Assasin of Kings"),
 
          ]
+
+
 GAMES.sort()
 VIDEO_FORMATS = [
     ".mp4", ".mkv", ".flv", ".avi", ".mov", ".wmv", ".m4v", ".webm",
@@ -93,6 +96,8 @@ observer.schedule(event_handler, OBS_DEST_PATH, recursive=False)
 
 try:
     observer.start()
+    print( "Instant Replay by "+ "\033[91m" + "BWS" + "\033[0m" + "  -  \033[94m" + "https://github.com/blackwallsentinel" + "\033[0m" )
+    print("Note : You can extend the list of games by adding them to the games_list.txt file \n Format : <name of game executable> | <name of the game>")
     print(f"Watching directory: {OBS_DEST_PATH}")
     while True:
         time.sleep(1)
