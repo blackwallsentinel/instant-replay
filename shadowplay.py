@@ -46,6 +46,7 @@ GAMES = [
          ('bg3', 'Baldur\'s Gate 3'),
          ('YakuzaLikeADragon', "Yakuza Like a Dragon"),
          ('Fallout4', "Fallout 4"),
+         ('MonsterHunterRise', "Monster Hunter Rise"),
          ('MassEffect', "Mass Effect"),
          ('MassEffect3', "Mass Effect 3"),
          ('MassEffect2', "Mass Effect 2"),
@@ -78,12 +79,11 @@ class MyHandler(FileSystemEventHandler):
         
         if event.is_directory:
             return
-        #if not event.src_path.endswith(VIDEO_FORMATS):
-        #    return
+        if not event.src_path.endswith(VIDEO_FORMATS):
+            return
         
         print(f"File created: {event.src_path}")
-        print('Wait for the file to be fully written on disk...')
-        # time.sleep(5) # wait for the file to be fully written on disk
+       
         listofexe = list_user_processes()
         print(listofexe)
         for game in GAMES:
@@ -114,8 +114,8 @@ observer.schedule(event_handler, OBS_DEST_PATH, recursive=False)
 
 try:
     observer.start()
-    print( "Instant Replay by "+ "\033[91m" + "BWS" + "\033[0m" + "  -  \033[94m" + "https://github.com/blackwallsentinel" + "\033[0m" )
-    print("Note : You can extend the list of games by adding them to the games_list.txt file \n Format : <name of game executable> | <name of the game>")
+    print( "Instant Replay Sort by "+ "\033[91m" + "BWS" + "\033[0m" + "  -  \033[94m" + "https://github.com/blackwallsentinel" + "\033[0m" )
+    print("Note : You can extend the list of games by adding them to the games.txt file \n Format : <name of game executable> | <name of the game>")
     print(f"Watching directory: {OBS_DEST_PATH}")
     while True:
         time.sleep(1)
