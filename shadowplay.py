@@ -18,8 +18,18 @@ def list_user_processes():
     
     return user_processes
 
-OBS_DEST_PATH = os.path.join("D:", "buff")
-
+OBS_DEST_PATH = ""
+try:
+    with open("path.txt","r") as f:
+        OBS_DEST_PATH = f.read().strip()
+except FileNotFoundError:
+    from tkinter import Tk
+    from tkinter.filedialog import askdirectory
+    root = Tk()
+    root.withdraw()
+    OBS_DEST_PATH = askdirectory(title="Select the path to the directory where OBS will write video files")
+    with open("path.txt","w") as f:
+        f.write(OBS_DEST_PATH)
 os.makedirs(OBS_DEST_PATH, exist_ok=True)
 
 GAMES = [
@@ -36,19 +46,27 @@ GAMES = [
          ('bg3', 'Baldur\'s Gate 3'),
          ('YakuzaLikeADragon', "Yakuza Like a Dragon"),
          ('Fallout4', "Fallout 4"),
+         ('MassEffect', "Mass Effect"),
          ('MassEffect3', "Mass Effect 3"),
          ('MassEffect2', "Mass Effect 2"),
-         ('DDDA', "Dragon's Dogma Dark Arisen" ),
+         ('DDDA', "Dragon's Dogma Dark Arisen"),
          ("ShadowOfMordor", "Shadow of Mordor"),
          ("Skyrim", "Skyrim"),
          ("SkyrimSE", "Skyrim Special Edition"),
          ("witcher3", "The Witcher 3 Wild Hunt"),
          ("witcher2", "The Witcher 2 Assasin of Kings"),
-
          ]
+try:
+    with open("games.txt", "r") as f:
+        for line in f:
+            values = line.strip().split("|")
+            GAMES.append((values[0].strip(), values[1].strip()))
+except Exception as e:
+    print(f"An error occurred while reading the file: {e}")
 
 
 GAMES.sort()
+
 VIDEO_FORMATS = [
     ".mp4", ".mkv", ".flv", ".avi", ".mov", ".wmv", ".m4v", ".webm",
     ".mpeg", ".mpg", ".3gp", ".3g2", ".m2ts", ".mts", ".vob", ".ogv",
