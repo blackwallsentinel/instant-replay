@@ -76,10 +76,12 @@ VIDEO_FORMATS = [
 
 class MyHandler(FileSystemEventHandler):
     def on_created(self, event):
+        print(event.src_path)
+        print(type(event.src_path))
         
         if event.is_directory:
             return
-        if not event.src_path.endswith(VIDEO_FORMATS):
+        if not any(event.src_path.endswith(fmt) for fmt in VIDEO_FORMATS):
             return
         
         print(f"File created: {event.src_path}")
