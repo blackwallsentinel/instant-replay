@@ -1,0 +1,16 @@
+build
+dist
+scan_installed_games.py
+*.Ink
+shadowplay.spec
+*.bat
+games.txt
+path.txt
+
+
+
+
+
+
+
+
