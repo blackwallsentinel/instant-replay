@@ -1,6 +1,5 @@
 import psutil
 
-
 def list_user_processes():
     user_processes = []
     for proc in psutil.process_iter(attrs=["pid", "name", "username"]):
