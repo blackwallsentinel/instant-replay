@@ -9,5 +9,6 @@ The workflow of the app is as is:
 Lightweight and 100% offline
 
 - After first usage: modify path and games at will in `path.txt` and `games.txt` 
-add new games to be watched in `games.txt` 
-        `<name of .exe> | <name of folder>` 
+- add new games to be watched in `games.txt` 
+       - `<name of .exe> | <name of folder>` 
+- works best with OBS replay buffer setup. https://obsproject.com/forum/resources/how-to-setup-instant-replay-in-obs-studio.613/
